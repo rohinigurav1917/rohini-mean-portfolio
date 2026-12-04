@@ -1,0 +1,380 @@
+<ng-container *ngIf="profile; else loadingTpl">
+  <!-- ===== NAVBAR ===== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top" [class.scrolled]="isScrolled">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home" (click)="closeMobileNav()">RG<span class="dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#home" [class.active]="activeSection === 'home'" (click)="closeMobileNav()">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" [class.active]="activeSection === 'about'" (click)="closeMobileNav()">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#career" [class.active]="activeSection === 'career'" (click)="closeMobileNav()">Career</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" [class.active]="activeSection === 'skills'" (click)="closeMobileNav()">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" [class.active]="activeSection === 'projects'" (click)="closeMobileNav()">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" [class.active]="activeSection === 'contact'" (click)="closeMobileNav()">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="hero-section d-flex align-items-center">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
+          <p class="greeting">👋 Hello, I'm</p>
+          <h1 class="hero-name">{{ profile.firstName }} <span class="highlight">{{ profile.lastName }}</span></h1>
+          <h2 class="hero-role">{{ displayedRole }}</h2>
+          <p class="hero-desc mx-auto mx-lg-0">{{ profile.heroDesc }}</p>
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mt-3">
+            <a href="#contact" class="btn btn-primary-custom">Hire Me</a>
+            <a href="#projects" class="btn btn-outline-custom">View Projects</a>
+          </div>
+          <div class="social-links mt-3 d-flex justify-content-center justify-content-lg-start gap-2">
+            <a [href]="profile.linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a [href]="profile.github" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="mailto:rohinigurav0901@gmail.com" title="rohinigurav0901@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2 text-center mb-3 mb-lg-0">
+          <div class="avatar-wrapper">
+            <div class="avatar-ring">
+              <img
+                *ngIf="profile.photoUrl && !photoError; else heroInitials"
+                [src]="profile.photoUrl"
+                [alt]="profile.name"
+                (error)="onPhotoError()"
+                class="avatar-photo"
+              />
+              <ng-template #heroInitials>
+                <div class="avatar-initials">RG</div>
+              </ng-template>
+            </div>
+            <div class="floating-badge badge-1"><i class="bi bi-code-slash"></i> Developer</div>
+            <div class="floating-badge badge-2"><i class="bi bi-mortarboard"></i> MCA Student</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="section-header text-center mb-3 mb-md-5">
+        <span class="section-tag">Get to know me</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5 text-center d-none d-lg-block">
+          <div class="about-avatar">
+            <img
+              *ngIf="profile.photoUrl && !photoError; else aboutInitials"
+              [src]="profile.photoUrl"
+              [alt]="profile.name"
+              (error)="onPhotoError()"
+              class="about-photo"
+            />
+            <ng-template #aboutInitials>RG</ng-template>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="about-role-pill mb-2">
+            <i class="bi bi-mortarboard-fill"></i> MCA Student · University of Mumbai
+          </div>
+          <h3 class="about-sub">{{ profile.aboutSub }}</h3>
+          <p class="about-text">{{ profile.aboutBio1 }}</p>
+          <p class="about-text">{{ profile.aboutBio2 }}</p>
+          <div class="row g-2 mt-2">
+            <div class="col-12 col-sm-6">
+              <div class="info-card"><i class="bi bi-person-fill"></i><div><span>Name</span><strong>{{ profile.name }}</strong></div></div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="info-card"><i class="bi bi-calendar-fill"></i><div><span>Date of Birth</span><strong>{{ profile.dob }}</strong></div></div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="info-card"><i class="bi bi-geo-alt-fill"></i><div><span>Location</span><strong>{{ profile.location }}</strong></div></div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="info-card"><i class="bi bi-translate"></i><div><span>Languages</span><strong>{{ profile.languages }}</strong></div></div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <a href="/RohiniGurav2026_CV.pdf" download="Rohini_Gurav_CV.pdf" class="btn btn-primary-custom">
+              <i class="bi bi-download me-1"></i> Download CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAREER ===== -->
+  <section id="career" class="section-pad bg-alt">
+    <div class="container">
+      <div class="section-header text-center mb-3 mb-md-5">
+        <span class="section-tag">My Journey</span>
+        <h2 class="section-title">Career &amp; Education</h2>
+      </div>
+      <div class="row g-4">
+        <!-- Experience -->
+        <div class="col-lg-6">
+          <h4 class="timeline-group-title"><i class="bi bi-briefcase-fill"></i> Work Experience</h4>
+          <div class="timeline">
+            <div class="timeline-item" *ngFor="let exp of profile.experience">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-date">{{ exp.duration }}</span>
+                <h5>{{ exp.title }}</h5>
+                <p class="timeline-company"><i class="bi bi-building"></i> {{ exp.company }}</p>
+                <ul>
+                  <li *ngFor="let point of exp.points">{{ point }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Education -->
+        <div class="col-lg-6">
+          <h4 class="timeline-group-title"><i class="bi bi-mortarboard-fill"></i> Education</h4>
+          <div class="timeline">
+            <div class="timeline-item" *ngFor="let edu of profile.education">
+              <div class="timeline-dot edu"></div>
+              <div class="timeline-content">
+                <span class="timeline-date">{{ edu.periodAndScore }}</span>
+                <h5>{{ edu.degree }}</h5>
+                <p class="timeline-company mb-0"><i class="bi bi-bank"></i> {{ edu.institution }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications & Achievements -->
+      <div class="mt-4 pt-2">
+        <div class="section-header text-center mb-3">
+          <span class="section-tag">Credentials &amp; Honors</span>
+          <h4 class="cert-section-title mb-0">Certifications &amp; Achievements</h4>
+        </div>
+        <div class="row g-2">
+          <div class="col-12 col-sm-6 col-lg-4" *ngFor="let cert of profile.certifications">
+            <div class="cert-card" [class.achievement]="cert.isAchievement">
+              <div class="cert-icon-wrap"><i class="bi" [ngClass]="cert.icon"></i></div>
+              <div class="cert-text">
+                <span>{{ cert.title }}</span>
+                <small>{{ cert.issuer }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="section-pad">
+    <div class="container">
+      <div class="section-header text-center mb-3 mb-md-5">
+        <span class="section-tag">What I know</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-category">
+            <div class="skill-cat-header"><i class="bi bi-code-square"></i> Languages</div>
+            <div class="skill-list">
+              <div class="skill-item" *ngFor="let skill of profile.skills.languages">
+                <div class="d-flex justify-content-between"><span>{{ skill.name }}</span><small class="text-muted">{{ skill.level }}%</small></div>
+                <div class="skill-bar"><div class="skill-fill" [attr.data-width]="skill.level"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-category">
+            <div class="skill-cat-header"><i class="bi bi-globe2"></i> Web Technologies</div>
+            <div class="skill-list">
+              <div class="skill-item" *ngFor="let skill of profile.skills.web">
+                <div class="d-flex justify-content-between"><span>{{ skill.name }}</span><small class="text-muted">{{ skill.level }}%</small></div>
+                <div class="skill-bar"><div class="skill-fill" [attr.data-width]="skill.level"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-category">
+            <div class="skill-cat-header"><i class="bi bi-database-fill"></i> Databases &amp; Tools</div>
+            <div class="skill-list">
+              <div class="skill-item" *ngFor="let skill of profile.skills.databasesAndTools">
+                <div class="d-flex justify-content-between"><span>{{ skill.name }}</span><small class="text-muted">{{ skill.level }}%</small></div>
+                <div class="skill-bar"><div class="skill-fill" [attr.data-width]="skill.level"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="skill-category">
+            <div class="skill-cat-header"><i class="bi bi-lightbulb-fill"></i> Core Concepts</div>
+            <div class="d-flex flex-wrap gap-1 gap-sm-2 mt-2">
+              <span class="concept-badge" *ngFor="let concept of profile.skills.coreConcepts">{{ concept }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="section-pad bg-alt">
+    <div class="container">
+      <div class="section-header text-center mb-3 mb-md-5">
+        <span class="section-tag">What I've built</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6" *ngFor="let project of profile.projects">
+          <div class="project-card" [class.featured]="project.featured">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="project-icon mb-0"><i class="bi" [ngClass]="project.icon"></i></div>
+              <h5 class="mb-0">{{ project.title }}</h5>
+            </div>
+            <div class="project-body d-flex flex-column flex-grow-1">
+              <p class="flex-grow-1">{{ project.description }}</p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="tech-tag" *ngFor="let t of project.tech">{{ t }}</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a [href]="project.githubUrl" target="_blank" class="project-pill-btn">
+                  <i class="bi bi-github"></i> GitHub
+                </a>
+                <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" class="project-pill-btn live">
+                  <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="section-header text-center mb-3 mb-md-5">
+        <span class="section-tag">Let's talk</span>
+        <h2 class="section-title">Contact Me</h2>
+      </div>
+      <div class="row g-3 g-lg-5 justify-content-center">
+        <div class="col-lg-5">
+          <div class="contact-header-box mb-3">
+            <h4 class="contact-sub">Get In Touch</h4>
+            <p class="contact-desc mb-0">Open to Software Developer roles &amp; internships. Let's connect!</p>
+          </div>
+          <div class="contact-info-list">
+            <a href="mailto:rohinigurav0901@gmail.com" class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div><span>Email</span><strong>rohinigurav0901@gmail.com</strong></div>
+            </a>
+            <a href="#contact" class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div><span>Location</span><strong>{{ profile.fullAddress }}</strong></div>
+            </a>
+          </div>
+          <div class="social-row mt-3 d-flex gap-2">
+            <a [href]="profile.linkedin" target="_blank" class="social-btn"><i class="bi bi-linkedin"></i> LinkedIn</a>
+            <a [href]="profile.github" target="_blank" class="social-btn"><i class="bi bi-github"></i> GitHub</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <form (ngSubmit)="onSubmitContact()" class="contact-form" novalidate>
+            <div class="mb-2">
+              <label class="form-label">Your Name</label>
+              <input
+                type="text"
+                name="name"
+                [(ngModel)]="contactData.name"
+                class="form-control custom-input"
+                [class.is-invalid]="submitted && !contactData.name.trim()"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="contactData.email"
+                class="form-control custom-input"
+                [class.is-invalid]="submitted && (!contactData.email.trim() || !isEmailValid())"
+                placeholder="john@example.com"
+                required
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Subject</label>
+              <input
+                type="text"
+                name="subject"
+                [(ngModel)]="contactData.subject"
+                class="form-control custom-input"
+                placeholder="Job Opportunity / Internship"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea
+                name="message"
+                [(ngModel)]="contactData.message"
+                class="form-control custom-input"
+                [class.is-invalid]="submitted && !contactData.message.trim()"
+                rows="3"
+                placeholder="Your message..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100" [disabled]="isSending">
+              <ng-container *ngIf="!isSending">Send Message <i class="bi bi-send-fill ms-2"></i></ng-container>
+              <ng-container *ngIf="isSending"><span class="spinner-border spinner-border-sm me-2"></span>Sending…</ng-container>
+            </button>
+            <div *ngIf="sendSuccess" class="alert alert-success mt-3 py-2">Message sent successfully! Saved to database.</div>
+            <div *ngIf="sendError" class="alert alert-danger mt-3 py-2">{{ sendError }}</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer text-center">
+    <div class="container">
+      <p class="mb-1">Designed &amp; Built by <strong>{{ profile.name }}</strong></p>
+      <p class="footer-links">
+        <a href="#home">Home</a> · <a href="#about">About</a> · <a href="#career">Career</a> ·
+        <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#contact">Contact</a>
+      </p>
+      <p class="footer-copy">© 2026 Rohini Gurav. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back-to-top button -->
+  <button class="btt-btn" [class.visible]="showBackToTop" (click)="scrollToTop()" title="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+</ng-container>
+
+<ng-template #loadingTpl>
+  <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-light text-center px-3">
+    <ng-container *ngIf="!loadError; else errorTpl">
+      <div class="d-flex align-items-center">
+        <div class="spinner-border text-primary me-3"></div> Loading Portfolio...
+      </div>
+    </ng-container>
+    <ng-template #errorTpl>
+      <div class="alert alert-danger">{{ loadError }}</div>
+    </ng-template>
+  </div>
+</ng-template>
