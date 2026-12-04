@@ -10,7 +10,7 @@ export class PortfolioService {
   private apiUrl =
     window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
       ? 'http://localhost:5000/api'
-      : 'https://rohini-portfolio-api.onrender.com/api'; // Replace with your exact Render URL after deploying backend
+      : 'https://rohini-portfolio-api.onrender.com/api';
 
   constructor(private http: HttpClient) {}
 
